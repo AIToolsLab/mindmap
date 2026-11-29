@@ -53,6 +53,8 @@ export interface TurnDeps {
  * attempt and tells the model how many are left. At zero, the next call is text only.
  */
 export async function runTurn(start: Session, writerText: string, deps: TurnDeps): Promise<Session> {
+  // Build-time study condition, never a writer setting or a model instruction.
+  const checks = import.meta.env?.VITE_MINDMAP_STUDY_CHECKS_OFF !== "true";
   const turn = start.counters.turn + 1;
   const level = start.level;
   const reported = start.decisions.length;
@@ -107,13 +109,22 @@ export async function runTurn(start: Session, writerText: string, deps: TurnDeps
 
       for (const call of toolCalls) {
         kept.push({ type: "function_call", call_id: call.call_id, name: call.name, arguments: call.arguments });
+        if (!checks) {
+          // Evaluate the same pre-call state, without reserving a real proposal id or
+          // exposing the result to the writer/model. Clone so shadow work cannot mutate it.
+          const shadow = runTool(call, structuredClone(s), level, attemptsLeft > 0, () => `p${s.counters.proposal + 1}`);
+          s = { ...s, studyToolAudit: [...(s.studyToolAudit ?? []), {
+            turn, callId: call.call_id, tool: call.name, args: call.arguments,
+            wouldRefuse: !shadow.ok, reason: shadow.ok ? null : shadow.reason,
+          }] };
+        }
         // Checked per call: once the budget is spent, later calls in the same batch are
         // refused without running, so a batch can't exceed it.
         const result = runTool(call, s, level, attemptsLeft > 0, () => {
           const id = `p${s.counters.proposal + 1}`;
           s = { ...s, counters: { ...s.counters, proposal: s.counters.proposal + 1 } };
           return id;
-        });
+        }, checks);
 
         let payload: Record<string, unknown>;
         if (result.ok) {
@@ -159,7 +170,7 @@ export async function runTurn(start: Session, writerText: string, deps: TurnDeps
   return s;
 }
 
-function runTool(call: FunctionCall, session: Session, level: Session["level"], toolsOn: boolean, nextProposalId: () => string): HandlerResult {
+function runTool(call: FunctionCall, session: Session, level: Session["level"], toolsOn: boolean, nextProposalId: () => string, checks = true): HandlerResult {
   if (!toolsOn) return refuse("No attempts left this turn; reply in words.", call.name);
   const tool = toolByName(call.name);
   if (!tool) return refuse(`There is no tool called "${call.name}".`, call.name);
@@ -169,5 +180,5 @@ function runTool(call: FunctionCall, session: Session, level: Session["level"], 
   } catch {
     return refuse("The arguments were not valid JSON.", call.name);
   }
-  return tool.handle(args, { session, level, checks: true, nextProposalId });
+  return tool.handle(args, { session, level, checks, nextProposalId });
 }

@@ -24,6 +24,18 @@ describe("browser saving", () => {
     expect(loadSession(storage)).toEqual(s);
   });
 
+  it("retains the silent study audit on save/load without adding it to the map export", () => {
+    const storage = memoryStorage();
+    const s = { ...emptySession(), studyToolAudit: [{
+      turn: 1, callId: "a", tool: "propose_card", args: '{"pieces":["new idea"]}',
+      wouldRefuse: true, reason: "Not the writer's words.",
+    }] };
+    expect(saveSession(s, storage)).toBe(true);
+    const loaded = loadSession(storage);
+    expect(loaded).toEqual(s);
+    expect(mapToMarkdown(loaded.map)).not.toContain("Not the writer's words.");
+  });
+
   it("starts fresh on missing, malformed or wrong-shaped data", () => {
     expect(loadSession(memoryStorage())).toEqual(emptySession());
     expect(loadSession(memoryStorage({ [STORAGE_KEY]: "{not json" }))).toEqual(emptySession());

@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { emptySession, type HistoryItem, type Session } from "../state/types";
 import { visibleHistory } from "./context";
 import type { ModelCall, ModelRequest } from "./client";
 import { MAX_CALLS, PENDING_NOTE, runTurn } from "./turn";
+import { addCard, mergeTurn } from "../state/map";
 
 const call = (id: string, name: string, args: unknown) => ({ type: "function_call", call_id: id, name, arguments: JSON.stringify(args) });
 const say = (text: string) => ({ type: "message", content: [{ type: "output_text", text }] });
@@ -150,5 +151,88 @@ describe("review minors: errors mid-turn", () => {
     const calls = s.history.filter((h) => "type" in h && h.type === "function_call").length;
     const outputs = s.history.filter((h) => "type" in h && h.type === "function_call_output").length;
     expect(outputs).toBe(calls);
+  });
+});
+
+describe("prompt-only study build", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([
+    ["propose_card", { pieces: ["unspoken idea"] }],
+    ["propose_link", { from_card: "c1", to_card: "c2", label: "causes", evidence: [] }],
+    ["propose_nest", { child: "c1", parent: "c2", evidence: [] }],
+    ["suggest_idea", { text: "unspoken idea", near_card: null }],
+  ])("lets %s through while silently recording its checked refusal", async (name, args) => {
+    const initial = addCard(addCard(start(), "A"), "B");
+    const outputs = [[call("a", name, args)], [say("ok")]];
+    vi.stubEnv("VITE_MINDMAP_STUDY_CHECKS_OFF", "false");
+    const enforced = fake(outputs);
+    const on = await runTurn(initial, "hello", { callModel: enforced.model });
+    const refusal = on.transcript.find((t) => t.kind === "tool");
+    expect(refusal).toMatchObject({ ok: false });
+    expect(on.studyToolAudit).toBeUndefined();
+
+    vi.stubEnv("VITE_MINDMAP_STUDY_CHECKS_OFF", "true");
+    const promptOnly = fake(outputs);
+    const off = await runTurn(initial, "hello", { callModel: promptOnly.model });
+    expect(off.proposals).toHaveLength(1);
+    expect(off.proposals[0]).toMatchObject({ id: "p1", status: "pending" });
+    expect(off.counters.proposal).toBe(1); // shadow success must never reserve ids
+    expect(off.map).toEqual(initial.map); // acceptance is still the writer's decision
+    expect(off.studyToolAudit).toEqual([{
+      turn: 1, callId: "a", tool: name, args: JSON.stringify(args),
+      wouldRefuse: true, reason: refusal?.kind === "tool" ? refusal.reason : undefined,
+    }]);
+    // Identical initial instructions, tools and input; later divergence is only actual results.
+    expect(promptOnly.requests[0]).toEqual(enforced.requests[0]);
+    expect(promptOnly.requests.map((r) => r.instructions)).toEqual(enforced.requests.map((r) => r.instructions));
+    expect(promptOnly.requests.map((r) => r.tools)).toEqual(enforced.requests.map((r) => r.tools));
+    const silentReason = off.studyToolAudit![0]!.reason!;
+    expect(JSON.stringify(off.transcript)).not.toContain(silentReason);
+    expect(JSON.stringify(off.history)).not.toContain(silentReason);
+    expect(JSON.stringify(promptOnly.requests)).not.toContain(silentReason);
+    expect(initial.counters.proposal).toBe(0);
+    expect(initial.proposals).toEqual([]);
+  });
+
+  it("records checked passes and keeps the audit through writer edits and later turns", async () => {
+    vi.stubEnv("VITE_MINDMAP_STUDY_CHECKS_OFF", "true");
+    const first = fake([[call("a", "propose_card", { pieces: ["my words"] })], [say("ok")]]);
+    const s = await runTurn(start(), "my words", { callModel: first.model });
+    expect(s.studyToolAudit).toEqual([{
+      turn: 1, callId: "a", tool: "propose_card", args: '{"pieces":["my words"]}', wouldRefuse: false, reason: null,
+    }]);
+    expect(s.proposals[0]?.id).toBe("p1");
+    const edited = addCard(s, "writer edit");
+    expect(mergeTurn(edited, s).studyToolAudit).toEqual(s.studyToolAudit);
+    const second = fake([[call("b", "suggest_idea", { text: "new idea", near_card: null })], [say("ok")]]);
+    const later = await runTurn(edited, "continue", { callModel: second.model });
+    expect(later.studyToolAudit).toHaveLength(2);
+    expect(later.studyToolAudit?.[1]).toMatchObject({ turn: 2, callId: "b", wouldRefuse: true });
+    expect(later.proposals.map((p) => p.id)).toEqual(["p1", "p2"]);
+  });
+
+  it("does not spend the refusal budget on silent refusals, but keeps argument validation", async () => {
+    vi.stubEnv("VITE_MINDMAP_STUDY_CHECKS_OFF", "true");
+    const bad = (id: string) => call(id, "suggest_idea", { text: id, near_card: null });
+    const { model, requests } = fake([[bad("a"), bad("b"), bad("c"), bad("d"),
+      { type: "function_call", call_id: "e", name: "propose_card", arguments: "{bad" },
+      call("f", "unknown", {}), call("g", "propose_card", { pieces: [] })], [say("ok")]]);
+    const s = await runTurn(start(), "hi", { callModel: model });
+    expect(s.proposals).toHaveLength(4);
+    expect(s.studyToolAudit).toHaveLength(7);
+    expect(s.studyToolAudit?.slice(4).map((x) => x.reason)).toEqual([
+      "The arguments were not valid JSON.", 'There is no tool called "unknown".', "`pieces` must be a non-empty list of strings.",
+    ]);
+    expect(requests.map((r) => r.toolChoice)).toEqual(["auto", "none"]);
+  });
+
+  it.each([undefined, "false", "1", "TRUE"])("keeps checks on unless explicitly enabled (%s)", async (value) => {
+    vi.stubEnv("VITE_MINDMAP_STUDY_CHECKS_OFF", value);
+    const { model } = fake([[call("a", "suggest_idea", { text: "new idea", near_card: null })], [say("ok")]]);
+    const s = await runTurn(start(), "hi", { callModel: model });
+    expect(s.proposals).toEqual([]);
+    expect(s.studyToolAudit).toBeUndefined();
+    expect(s.transcript.find((t) => t.kind === "tool")).toMatchObject({ ok: false });
   });
 });

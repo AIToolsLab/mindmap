@@ -120,6 +120,17 @@ export interface UndoEntry {
   proposals: Pick<Proposal, "id" | "status" | "note">[];
 }
 
+/** Research-only shadow results. Never included in coach context or writer-facing output. */
+export interface StudyToolAudit {
+  turn: number;
+  callId: string;
+  tool: string;
+  /** Original JSON arguments, including malformed input when applicable. */
+  args: string;
+  wouldRefuse: boolean;
+  reason: string | null;
+}
+
 export interface Session {
   level: Level;
   settings: Settings;
@@ -128,6 +139,8 @@ export interface Session {
   proposals: Proposal[];
   transcript: TranscriptItem[];
   history: HistoryItem[];
+  /** Only appended by the prompt-only study build; persisted with the session. */
+  studyToolAudit?: StudyToolAudit[];
   /** Writer decisions on proposals the model hasn't been told about yet. */
   decisions: string[];
   counters: { card: number; link: number; proposal: number; turn: number };

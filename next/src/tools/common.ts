@@ -1,6 +1,6 @@
 import type { Level, Proposal, Session } from "../state/types";
 
-/** What a handler is given. `checks: false` is reserved for L3 (spec §3), not used in v1. */
+/** What a handler is given. `checks: false` is used only by the prompt-only study build. */
 export interface ToolContext {
   session: Session;
   level: Level;
