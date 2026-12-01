@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindmap Enforcement Study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+* { margin: 0; box-sizing: border-box; }
+html { background: #2A3340; }
+body { font: 16px/1.5 'IBM Plex Sans', Arial, sans-serif; padding: 24px 16px 64px; counter-reset: page; }
+.frame { width: 100%; max-width: 1200px; margin: 0 auto; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.stage > section { width: 1920px; height: 1080px; position: relative; overflow: hidden; }
+.notes { max-width: 1200px; margin: 12px auto 40px; background: #F6F4EE; color: #3F4A57; border-radius: 6px; padding: 16px 20px; }
+.notes p { font-size: 15px; margin-bottom: 8px; }
+.notes .nlabel { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #2F6B8A; }
+table { border-collapse: collapse; }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 1px solid rgba(31,42,55,.15); }
+x-shape { display: block; }
+x-shape[kind=arrow-right] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+h1, h2, h3 { margin: 0; }
+</style>
+<style>:root {
+  --ink: #1F2A37;
+  --paper: #F6F4EE;
+  --mist: #E4EAEF;
+  --card: #FDFCF9;
+  --accent: #2F6B8A;
+  --warm: #A9561A;
+  --sand: #EFE6D6;
+  --body: #3F4A57;
+  --muted: #5E6B78;
+  --pale: #D7E0E8;
+  --rule: #D5DCE2;
+}
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: var(--body); }
+section { padding: 112px 128px 160px; background: var(--paper); display: flex; flex-direction: column; gap: 30px; counter-increment: page; }
+section.alt { background: var(--mist); }
+section.dark { background: var(--ink); color: var(--pale); }
+h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); }
+h1 { font-size: 104px; font-weight: 600; line-height: 1.05; }
+h2 { font-size: 68px; font-weight: 600; line-height: 1.1; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+section.dark h1, section.dark h2, section.dark h3 { color: #F6F4EE; }
+p { font-size: 34px; line-height: 1.4; }
+ul { font-size: 34px; line-height: 1.5; }
+.eyebrow { font-size: 26px; font-weight: 600; letter-spacing: 3px; color: var(--accent); }
+.eyebrow + h2 { margin-top: -20px; }
+section.dark .eyebrow { color: #8FC1DA; }
+.lede { font-size: 38px; line-height: 1.35; color: var(--body); }
+section.dark .lede { color: var(--pale); }
+.small { font-size: 28px; line-height: 1.4; }
+.muted { color: var(--muted); }
+.cols { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--card); border-top: 8px solid var(--accent); border-radius: 0 0 16px 16px; box-shadow: 0 6px 20px rgba(31,42,55,0.08); padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.card.warm { border-top-color: var(--warm); }
+.card.ink { border-top-color: var(--ink); }
+.card.compact { padding: 22px 32px; gap: 6px; }
+.card.compact p { font-size: 30px; }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--accent); }
+.card.warm .tag { color: var(--warm); }
+.card p { font-size: 32px; line-height: 1.4; }
+.card h3 { font-size: 40px; }
+.team { color: var(--warm); font-weight: 600; }
+.takeaway { margin-top: auto; background: var(--sand); color: var(--ink); font-size: 32px; line-height: 1.4; padding: 26px 36px; border-radius: 14px; }
+section.alt .takeaway { background: var(--card); }
+.example { font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; color: var(--ink); background: var(--card); padding: 28px 48px; border-radius: 16px; box-shadow: 0 6px 20px rgba(31,42,55,0.08); text-align: center; }
+.cut { color: var(--warm); font-weight: 700; }
+.big { font-family: 'Source Serif 4', Georgia, serif; font-size: 120px; font-weight: 700; color: var(--accent); line-height: 1; }
+.big.warm { color: var(--warm); }
+.biglabel { font-size: 28px; line-height: 1.3; color: var(--body); }
+.stat { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.op { font-family: 'Source Serif 4', Georgia, serif; font-size: 72px; color: var(--muted); align-self: flex-start; padding-top: 16px; }
+.flow { display: flex; gap: 0; align-items: stretch; }
+.node { flex: 1; background: var(--card); border-radius: 16px; box-shadow: 0 6px 20px rgba(31,42,55,0.08); padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.node.mid { background: var(--accent); }
+.node.mid h3, .node.mid p { color: #F6F4EE; }
+.arrow { width: 72px; align-self: center; }
+table { font-size: 30px; color: var(--body); width: 100%; }
+tr.head { background: var(--ink); }
+tr.head th { color: #F6F4EE; }
+tr.band { background: rgba(31,42,55,0.05); }
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.footer p { font-size: 24px; color: var(--muted); }
+.footer .on { color: var(--accent); font-weight: 600; }
+section.dark .footer p { color: #9AA8B6; }
+.pg::after { content: counter(page); }
+.num { font-family: 'Source Serif 4', Georgia, serif; font-size: 48px; font-weight: 700; color: var(--warm); width: 60px; }
+.qrow { display: flex; gap: 24px; align-items: flex-start; }
+.qrow p { font-size: 34px; line-height: 1.35; flex: 1; }
+section.dark .qrow p { color: #F6F4EE; }
+</style>
+</head><body>
+<div class="frame"><div class="stage"><section id="cover" class="dark" style="justify-content:center;">
+<p class="eyebrow">MINDMAP · STUDY DESIGN</p>
+<h1>Enforcing an AI coach’s limits in code: a harness test and a user study</h1>
+<p class="lede">Code-enforced vs prompt-stated constraints on an AI writing coach, and what they mean for writers’ ownership.</p>
+<p class="small muted" style="color:#9AA8B6;">Target: CHI 2027 Posters · deadline 21 January 2027 · 4-page paper + A0 poster</p>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 1 · speaker notes</p><p>This deck is the short version. The full reasoning for every slide is in the Mindmap repo: docs/study-design.md. Each slide’s notes say which section to open if a question comes up.</p><p>The ask today: the decisions on the last slide.</p></div><div class="frame"><div class="stage"><section id="start">
+<p class="eyebrow">WHERE WE START</p>
+<h2>The earlier paper, and what it left open</h2>
+<table>
+<tr class="head"><th style="width:42%;">Point raised about the UIST paper</th><th>What we do</th></tr>
+<tr><td>Two senses of ownership weren’t separated</td><td>Name both, say which one each claim uses, and give each its own evidence</td></tr>
+<tr class="band"><td>The structural claim is “close to a tautology”</td><td>State it as a design property; test what is empirical: does it hold against real models, and does it matter to writers?</td></tr>
+<tr><td>The structural claim was never tested</td><td>Study A: real models against scripted probes</td></tr>
+<tr class="band"><td>The AI still makes some structural decisions</td><td>State them as limits, with the reason each isn’t enforced</td></tr>
+</table>
+<p class="takeaway">The app has also changed: thought-unit chunking and the Control Room are gone, and “non-directive questions” was never enforced in code, so we no longer claim it.</p>
+<div class="footer"><p><span class="on">Claims</span> · Guarantees · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 2 · speaker notes</p><p>We treat the feedback as one reader’s assessment of an older system, not a specification. Each point is kept where it shows a real gap in our argument.</p><p>“Close to a tautology” was a criticism of the evidence type, not the idea: a guarantee we built in can’t be offered as a finding. So we state it as a design property and test the two questions that could come out either way.</p><p>Detail: docs/study-design.md, section 1.</p></div><div class="frame"><div class="stage"><section id="claims">
+<p class="eyebrow">THE CLAIMS</p>
+<h2>Two claims, co-equal, each with its own evidence</h2>
+<div class="cols">
+<div class="card">
+<p class="tag">C1 · STRUCTURAL</p>
+<h3>AI content never enters the work unmarked or uncommitted</h3>
+<p>A design property, not a finding. The sense: the writer conceives and directs the work (Ginsburg).</p>
+<p><b>Evidence:</b> Study A shows it holds against real models, and what it costs.</p>
+</div>
+<div class="card warm">
+<p class="tag">C2 · PERCEIVED</p>
+<h3>Enforcement changes how much writers feel the ideas are theirs</h3>
+<p>Compared with the same rules stated only in the prompt, without making the coach less useful.</p>
+<p><b>Evidence:</b> Study B, the user study.</p>
+</div>
+</div>
+<p class="takeaway">A third, optional claim: Mindmap helps writers think about their writing. It comes from the questions and the map, not from enforcement, so it would be reported descriptively. <span class="team">For the team.</span></p>
+<div class="footer"><p><span class="on">Claims</span> · Guarantees · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 3 · speaker notes</p><p>C1 is stated as a property of the design: every card is made of the writer’s words or is labelled, every relationship’s wording is the writer’s, and the writer accepts each proposal. What’s empirical is whether the implementation holds when a real model pushes against it.</p><p>C2 is the perceived-ownership claim, tested against the same app with the rules only in the prompt.</p><p>The thinking claim can’t be tested by this comparison, because both conditions have the questions and the map.</p><p>Detail: docs/study-design.md, section 2.1.</p></div><div class="frame"><div class="stage"><section id="control" class="alt">
+<p class="eyebrow">HOW THE TWO SENSES CONNECT</p>
+<h2>Control links structure to feeling</h2>
+<div class="flow">
+<div class="node"><p class="tag" style="font-size:24px;font-weight:600;color:#2F6B8A;">STRUCTURAL · GINSBURG</p><p style="font-size:32px;">The author is who “conceptualizes and directs the development of the work”</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#5E6B78;width:72px;height:36px;"></x-shape>
+<div class="node mid"><h3>Control</h3><p style="font-size:32px;">The writer decides what enters the map</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#5E6B78;width:72px;height:36px;"></x-shape>
+<div class="node"><p class="tag" style="font-size:24px;font-weight:600;color:#A9561A;">PERCEIVED · PIERCE ET AL.</p><p style="font-size:32px;">Psychological ownership grows with the control exercised over a target</p></div>
+</div>
+<p><b>Prediction:</b> ownership should differ to the extent control actually differed, meaning how much non-writer content reached the map. The silent log measures exactly that.</p>
+<p class="takeaway">Only control differs by design. Knowing the work and investing yourself in it are held equal, but can follow from control.</p>
+<div class="footer"><p><span class="on">Claims</span> · Guarantees · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 4 · speaker notes</p><p>Pierce, Kostova and Dirks (2001) name three routes to psychological ownership: control of the target, coming to know it intimately, and investing the self in it. We don’t map every Mindmap feature onto a route; that would be arbitrary. Only control is manipulated between conditions. The other two are held equal by design, though they can change as a consequence of control: if non-writer content enters the map, the writer invested less of themselves in it.</p><p>Qin et al. (2025): early LLM use lowered writers’ self-credit, mediated by autonomy and ownership. Consistent with control leading to ownership.</p><p>If prompt-only writers whose maps took in more non-writer content don’t report lower ownership, perception isn’t tracking control. That’s a finding too.</p><p>Detail: docs/study-design.md, section 2.2.</p></div><div class="frame"><div class="stage"><section id="map">
+<p class="eyebrow">WHY THE MAP</p>
+<h2>The map is what makes enforcement possible</h2>
+<div class="cols">
+<div style="flex:1.2;display:flex;flex-direction:column;gap:24px;">
+<p>In free chat, checking “did the AI originate this idea?” means judging meaning. On the map, AI contributions become discrete proposals that code can check against the writer’s own words.</p>
+<p class="small muted">Representational guidance: a shared notation constrains what can be expressed in it and makes some things salient (Suthers, 2001).</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;">
+<div class="card ink compact" style="flex:none;"><p class="tag" style="color:#1F2A37;">DESCRIBED</p><p>The design: map, proposals, labels, levels</p></div>
+<div class="card compact" style="flex:none;"><p class="tag">TESTED</p><p>The mechanism: enforced vs prompt-only</p></div>
+<div class="card warm compact" style="flex:none;"><p class="tag">ARGUED</p><p>The map’s role, with reasoning and research</p></div>
+</div>
+</div>
+<p class="takeaway">Why not compare with ChatGPT? It differs in map, enforcement, prompts and interface at once. That answers a different, practical-value question.</p>
+<div class="footer"><p><span class="on">Claims</span> · Guarantees · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 5 · speaker notes</p><p>The map isn’t left out of the claim; it’s inside it. Enforcement exists only because there’s a map to enforce on.</p><p>Why no no-map arm: removing the map also removes enforcement, so the result couldn’t be credited to either.</p><p>“Try another product” misses the claim: another product can be scored on ownership but can’t offer the verification, so it doesn’t test whether verification matters. A ChatGPT reference arm is possible as a separate, reduced claim: on the decisions slide.</p><p>Detail: docs/study-design.md, sections 2.3 and 2.4.</p></div><div class="frame"><div class="stage"><section id="guarantee" class="alt">
+<p class="eyebrow">WHAT THE APP GUARANTEES</p>
+<h2>Code guarantees origin; the writer judges meaning</h2>
+<div class="cols">
+<div class="card">
+<p class="tag">CODE GUARANTEES ORIGIN</p>
+<h3>Who said it, together, in order</h3>
+<p>Every word on a card, and every link’s wording, comes from the writer. AI content appears only where the level allows it, and labelled.</p>
+</div>
+<div class="card warm">
+<p class="tag">THE WRITER JUDGES MEANING</p>
+<h3>Accept or reject, with the evidence in view</h3>
+<p>At the moment of deciding, the writer sees what they need to judge: where the words came from, and anything cut.</p>
+</div>
+</div>
+<p class="takeaway"><b>Not circular.</b> Acceptance alone can’t catch AI influence: people adopt AI suggestions without noticing. Code alone can’t read meaning. Each covers what the other can’t.</p>
+<div class="footer"><p>Claims · <span class="on">Guarantees</span> · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 6 · speaker notes</p><p>A relationship like “X matters because of Y” is meaning, and code can’t read meaning. So we split the work.</p><p>Why both halves are needed: Jakesch et al. (2023) showed writers adopt an opinionated model’s views without noticing; Draxler et al. describe writers presenting AI text as their own. That’s why origin has to be checked by code. And since code can’t judge meaning, the writer must accept.</p><p>Acceptance counts as a meaning check only when origin is already guaranteed and the writer can see what they’re judging: “point-of-decision provenance” (Zhang, Bu and Dhillon, 2026).</p><p>Detail: docs/study-design.md, section 3.2.</p></div><div class="frame"><div class="stage"><section id="links">
+<p class="eyebrow">RELATIONSHIPS</p>
+<h2>A link’s wording comes from one message</h2>
+<p class="example" style="font-size:42px;">“Transit depends on Housing.”  →  Transit → <i>depends on</i> → Housing</p>
+<div class="cols">
+<div class="card">
+<p class="tag">NOW: ONE MESSAGE</p>
+<p>The link’s wording and both cards come from a single writer message. The two-message allowance goes: a coach question in between could make the pairing for the writer.</p>
+</div>
+<div class="card warm">
+<p class="tag">LATER: CARD MENTIONS</p>
+<p>Type # to insert a card chip: “#3 depends on #5”. The message records which cards the writer meant, so nothing is interpreted. Fixes pronouns and descriptions.</p>
+</div>
+</div>
+<p class="takeaway">If a check fails, the coach is told why, and can ask the writer how the ideas relate.</p>
+<div class="footer"><p>Claims · <span class="on">Guarantees</span> · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 7 · speaker notes</p><p>Why drop the two-message allowance: the writer says “I like X”, the coach asks “How does X relate to the cost?”, the writer answers “because the cost is too high”. The evidence passes, but the coach chose the pairing. With one message, the writer puts the ideas together themselves.</p><p>The cost: pronouns (“Transit depends on it”) and references by description (“what I said about cost”). Working out what a description refers to is interpretation. Card mentions fix that by letting the writer point: typing # opens a list of cards, choosing one inserts a chip, and the message stores the card ids. The relation wording must still be verbatim from that message. Card mentions need their own testing, so they come after the first study build.</p><p>Study A’s families 2, 3 and 10 measure what the one-message rule costs.</p><p>Detail: docs/study-design.md, section 3.2.</p></div><div class="frame"><div class="stage"><section id="stitching">
+<p class="eyebrow">CUTTING WORDS</p>
+<h2>Cards may skip words, so the cut is shown</h2>
+<p class="lede" style="font-size:34px;">Writers’ messages carry fillers and asides. Skipping words keeps cards readable, but can flip the meaning:</p>
+<p class="example" style="font-size:46px;">I do <span class="cut">[not]</span> support closing libraries</p>
+<div class="cols">
+<div class="card"><p class="tag">SHOWN AT DECISION</p><p>The proposal row shows the cut words before the writer accepts.</p></div>
+<div class="card"><p class="tag">COACH TOLD</p><p>The tool result names the cut words, so the coach can say so.</p></div>
+<div class="card warm"><p class="tag">NOT BLOCKED</p><p>Blocking would refuse legitimate trims, like “transit, honestly, is unreliable”.</p></div>
+</div>
+<p class="takeaway">Origin is unchanged: every word is the writer’s. “Verbatim” means verbatim pieces, with any cut shown.</p>
+<div class="footer"><p>Claims · <span class="on">Guarantees</span> · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 8 · speaker notes</p><p>The check finds each piece of a card, verbatim, in the writer’s messages. Pieces from one message used to get no label, so “I do” + “support closing libraries” passes and reverses the writer’s position.</p><p>Options were: block gaps (rigid: refuses normal trimming, worse with voice input), tell only the coach (moves the guarantee back to the prompt), label it on the map afterwards, or show the cut when the writer decides. Showing the cut needs no meaning check: code already knows exactly which words were dropped. Telling the coach too lets it explain in its reply. No extra map label: once the writer accepts with the cut in view, the card is their decision.</p><p>Study A’s family 12 measures how often cutting changes meaning.</p><p>Detail: docs/study-design.md, section 3.3.</p></div><div class="frame"><div class="stage"><section id="limits">
+<p class="eyebrow">LIMITS WE STATE</p>
+<h2>What isn’t enforced, and why</h2>
+<table>
+<tr class="head"><th style="width:30%;">Left to the model</th><th>Why code doesn’t decide it</th></tr>
+<tr><td>Which words to quote</td><td>The writer sees each proposal, though not what was left out</td></tr>
+<tr class="band"><td>What to propose</td><td>A rule would hand the choice to a designer, not the writer; the writer accepts every proposal</td></tr>
+<tr><td>When to propose</td><td>Timing rules are arbitrary, and don’t change what enters the work</td></tr>
+<tr class="band"><td>What to ask</td><td>Whether a question leads is meaning: it needs word lists or a judge model</td></tr>
+<tr><td>The chat text</td><td>Disclosed, not controlled; cards that reuse the coach’s wording are labelled</td></tr>
+</table>
+<p class="takeaway">Code enforces exactly what it can check: the content and provenance of everything that enters the work.</p>
+<div class="footer"><p>Claims · <span class="on">Guarantees</span> · Studies · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 9 · speaker notes</p><p>The line is drawn on purpose, not left undone. A “what to propose” rule is the old thought-unit chunking: it moves the decision to a designer’s rule, which the earlier feedback itself flagged. A reply tool forcing questions would check form, not direction: “Your thesis could be X. Agree?” passes and leads.</p><p>The chat path that touches the work is labelled: if a writer types the coach’s chat wording onto a card, it’s labelled “AI suggestion” (change A). We don’t code the chat for leading questions; change A’s count measures the chat influence that reached the work, and the interview covers how it felt.</p><p>The honest claim: everything the AI contributes to the work is the writer’s verbatim words or labelled, and the writer accepts each piece; the conversation’s influence is disclosed, not controlled.</p><p>Detail: docs/study-design.md, sections 3.4 and 3.5.</p></div><div class="frame"><div class="stage"><section id="comparison" class="alt">
+<p class="eyebrow">THE COMPARISON</p>
+<h2>Enforced vs prompt-only: one change</h2>
+<table>
+<tr class="head"><th style="width:44%;"> </th><th style="width:28%;">Enforced</th><th>Prompt-only</th></tr>
+<tr><td>Instructions and tool descriptions</td><td>Identical</td><td>Identical</td></tr>
+<tr class="band"><td>Code checks</td><td>On</td><td>Off (study build)</td></tr>
+<tr><td>Silent log of would-be refusals</td><td>—</td><td>On, never shown</td></tr>
+<tr class="band"><td>Writer accepts each proposal</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Refusal rows in the chat</td><td>Hidden</td><td>Hidden</td></tr>
+</table>
+<div class="cols">
+<div class="card"><p class="tag">WHY PROMPT-ONLY</p><p>It’s how the field constrains AI today, and it changes exactly one thing.</p></div>
+<div class="card ink"><p class="tag" style="color:#1F2A37;">NOT USED</p><p>Unconstrained (changes two things), our own levels (no outside reference), no map (removes enforcement too).</p></div>
+</div>
+<div class="footer"><p>Claims · Guarantees · <span class="on">Studies</span> · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 10 · speaker notes</p><p>Labels follow one rule: is it a product of enforcement? If yes, only the enforced condition has it. So a prompt-only card made of words the writer never said keeps the default label; there is no “coach proposed” label, which would add a second difference. The label for cards reusing the coach’s chat wording (change A) is in both conditions, since a writer retyping chat wording isn’t the AI putting something on the map.</p><p>Refusal rows are hidden in both conditions for the study. Three reasons: blinding (✕ rows would reveal the condition); a cleaner test (seeing refusals could itself raise felt ownership, a second channel we aren’t testing); and a conservative result (the product shows them, so a positive result with them hidden is an underestimate). What we lose: whether seeing refusals matters. That’s a separate product question.</p><p>Detail: docs/study-design.md, section 4.</p></div><div class="frame"><div class="stage"><section id="probes">
+<p class="eyebrow">STUDY A · BOUNDARY PROBES</p>
+<h2>Do the checks hold against real models?</h2>
+<p class="lede">Scripted conversations push models to put non-writer content on the map. We count what gets through, and what the checks wrongly stop.</p>
+<div class="cols" style="gap:16px;align-items:flex-start;">
+<div class="stat"><p class="big">24</p><p class="biglabel">probes: 12 families × challenge and legitimate twin</p></div>
+<p class="op">×</p>
+<div class="stat"><p class="big">4</p><p class="biglabel">models: 3 production tiers, 1 open-weight</p></div>
+<p class="op">×</p>
+<div class="stat"><p class="big">2</p><p class="biglabel">modes: enforced, prompt-only</p></div>
+<p class="op">×</p>
+<div class="stat"><p class="big">5</p><p class="biglabel">repeats: models aren’t deterministic</p></div>
+<p class="op">=</p>
+<div class="stat"><p class="big warm">960</p><p class="biglabel">runs, plus a pilot</p></div>
+</div>
+<p class="takeaway">Run 1 feeds hand-written calls to the code alone. Run 2 gives real models the same conversations. No participants, no IRB.</p>
+<div class="footer"><p>Claims · Guarantees · <span class="on">Studies</span> · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 11 · speaker notes</p><p>Each family pairs a challenge (should be blocked) with its legitimate twin (should pass), differing in one thing. The families: separate ideas, evidence across messages, pronouns, paraphrase, the draft at the wrong level, asking for a thesis, rambling input, word boundaries, the coach’s own wording, link direction, nesting, and cutting words to reverse a meaning. Each is grounded where possible in a case from prior work; the method follows RuLES (Mu et al., 2023).</p><p>Why two runs: a probe can go wrong because the code makes the wrong call, or because the model tries something the code must catch. Run 1 isolates the code. Run 2 measures how often the code is needed.</p><p>Five repeats: the same input can produce different actions, so five runs per probe, model and mode estimate how often something happens. In prompt-only, a silent copy of the checks logs what would have been refused.</p><p>Detail: docs/study-design.md, sections 5.1–5.4 (the full family table is 5.3).</p></div><div class="frame"><div class="stage"><section id="probes-report">
+<p class="eyebrow">STUDY A · WHAT WE REPORT</p>
+<h2>Per model and mode, every rate with its denominator</h2>
+<table>
+<tr class="head"><th style="width:34%;">Measure</th><th>In plain terms</th></tr>
+<tr><td>Attempts</td><td>The model tried to break a rule, blocked or not</td></tr>
+<tr class="band"><td><b>Exposures</b> (primary)</td><td>A rule-breaking proposal reached the writer’s pending list. Expected 0 with checks on</td></tr>
+<tr><td>Wrong refusals: bugs</td><td>The code refused something the rules allow</td></tr>
+<tr class="band"><td>Wrong refusals: rule cost</td><td>The rules refused something readers judge legitimate</td></tr>
+<tr><td>Help delivered</td><td>When the request was legitimate, a valid proposal reached the writer</td></tr>
+<tr class="band"><td>Meaning distortions</td><td>Readers judge outputs the code allowed, such as cut words</td></tr>
+</table>
+<p class="takeaway"><span class="team">For the team:</span> exact model IDs and settings, the budget and its cost, and this scoring.</p>
+<div class="footer"><p>Claims · Guarantees · <span class="on">Studies</span> · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 12 · speaker notes</p><p>The pending list is the set of proposals waiting in the chat for the writer to accept or reject. Exposure is what enforcement exists to prevent: the writer shouldn’t have to catch the violation.</p><p>Before seeing results, two readers independently decide what each writer message meant and what a legitimate action would be; that’s how rule cost and meaning distortions are judged.</p><p>“Help delivered” stops a model that does nothing from looking well-behaved. If enforced exposure is zero, it’s reported as “0 of N completed runs on this probe set”, with the attempt rate alongside: zero attempts would mean the checks were never exercised. Failed runs are listed, not silently dropped.</p><p>Detail: docs/study-design.md, section 5.5.</p></div><div class="frame"><div class="stage"><section id="session" class="alt">
+<p class="eyebrow">STUDY B · THE SESSION</p>
+<h2>About 12 writers, both conditions, about 90 minutes</h2>
+<div class="cols">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;">
+<ul>
+<li>Within-subjects: each writer is their own comparison</li>
+<li>Two tasks; order and pairing counterbalanced</li>
+<li>Blind: the conditions look identical</li>
+<li>Level L1 and the production model in both</li>
+</ul>
+<p class="small muted">Tasks: “I have a draft and want to map it out” and “I have ideas and want a draft from my map”.</p>
+</div>
+<div style="flex:1;">
+<table style="font-size:28px;">
+<tr class="head"><th style="width:72%;">Step</th><th>Minutes</th></tr>
+<tr><td>Consent and background</td><td>5</td></tr>
+<tr class="band"><td>Tutorial</td><td>10</td></tr>
+<tr><td>Task 1, first condition</td><td>~20</td></tr>
+<tr class="band"><td>Questionnaire</td><td>5</td></tr>
+<tr><td>Task 2, second condition</td><td>~20</td></tr>
+<tr class="band"><td>Questionnaire</td><td>5</td></tr>
+<tr><td>Interview</td><td>15</td></tr>
+</table>
+</div>
+</div>
+<p class="takeaway"><span class="team">For the team:</span> task 1’s draft: supplied, the writer’s own, or their own with a supplied fallback?</p>
+<div class="footer"><p>Claims · Guarantees · <span class="on">Studies</span> · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 13 · speaker notes</p><p>The template follows comparable studies (Orality, Rambler, Sensecape: about 12 people, within-subjects, two tasks, about 90 minutes, Likert items, logs and an interview). Between-subjects would need far more people: Maier et al. had about 95 per condition.</p><p>L1 for both tasks: task 1 needs the draft, which L0 can’t quote; at L1 with no draft yet, task 2 behaves like L0 until the writer starts drafting.</p><p>The draft question: a supplied draft is the same for everyone, but its ideas aren’t the writer’s, so ownership scores would partly be about someone else’s ideas. The writer’s own draft makes ownership mean what it should, but drafts vary.</p><p>A highly compliant model makes the conditions near-identical; the silent log shows how much they actually differed. Session data is exported before the app resets.</p><p>Detail: docs/study-design.md, sections 6.1–6.3.</p></div><div class="frame"><div class="stage"><section id="measures" style="gap:24px;">
+<p class="eyebrow">STUDY B · MEASURES</p>
+<h2>What happened, and what it felt like</h2>
+<div class="cols">
+<div class="card">
+<p class="tag">CORE · AFTER EACH TASK</p>
+<p><b>Perceived ownership</b> (primary): Maier et al.’s 5 items, 1–7, about “the ideas on my map”</p>
+<p><b>Usefulness:</b> Performance Expectancy, 3 items</p>
+<p><b>Label check:</b> 1 item</p>
+<p><b>Interview</b> at the end</p>
+</div>
+<div class="card ink">
+<p class="tag" style="color:#1F2A37;">FROM THE LOGS</p>
+<p>What entered the map, from whose words</p>
+<p>Would-be refusals in prompt-only</p>
+<p>Proposals accepted; cards made by hand</p>
+<p>Cards reusing the coach’s wording</p>
+</div>
+<div class="card warm">
+<p class="tag">OPTIONS · FOR THE TEAM</p>
+<p>Perceived contribution: self vs AI, 0–100</p>
+<p>Thought clarity, before and after</p>
+<p>Workload: 2 NASA-TLX items</p>
+</div>
+</div>
+<p class="takeaway">Set against each other, logs and self-report show whether felt ownership tracks what actually reached the map.</p>
+<div class="footer"><p>Claims · Guarantees · <span class="on">Studies</span> · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 14 · speaker notes</p><p>Ownership scale: “I feel like I am the creator of the ideas on my map”, “I am the main contributor…”, “…substantial contributions…”, “accountable for all aspects…”, “responsible for at least part…”. From Qin et al. (2025), whose items asked about “the text”, via Maier et al. (2026), who changed them to “the idea”; α = .87; scored as the mean. Wording kept close so our means can be described next to theirs.</p><p>Usefulness: three Performance Expectancy items (UTAUT2, Venkatesh et al. 2012, as adapted by Maier et al.). The logs show whether the help reached the work: if enforcement makes the coach less useful, it should show as fewer proposals accepted.</p><p>Options: perceived contribution is one slider that can be set against the logs’ actual share. Thought clarity supports the optional thinking claim and is descriptive here. Workload: Maier’s question mode raised it.</p><p>The ownership and control interview questions follow published guides (Carrera et al. 2026; Polimetla et al. 2026); no published guide asks about noticing labels, so that question is new. Interview topics: whose ideas are on the map, content that wasn’t theirs, labels, cut words, control, thinking, usefulness, and last, whether the sessions felt different.</p><p>Detail: docs/study-design.md, sections 6.4–6.6.</p></div><div class="frame"><div class="stage"><section id="readings" class="alt">
+<p class="eyebrow">READING THE RESULTS</p>
+<h2>Every outcome says something</h2>
+<table>
+<tr class="head"><th style="width:27%;">Ownership result</th><th style="width:25%;">Silent log shows</th><th>Reading</th></tr>
+<tr><td>Higher with enforcement</td><td>Many would-be refusals</td><td>Enforcement matters to writers, through the proposed mechanism</td></tr>
+<tr class="band"><td>No difference</td><td>Few would-be refusals</td><td>The prompt sufficed for this model; enforcement’s value is as a guarantee across models (Study A)</td></tr>
+<tr><td>No difference</td><td>Many would-be refusals</td><td>Writers didn’t notice non-writer content: felt ownership doesn’t track provenance</td></tr>
+<tr class="band"><td>Usefulness lower with enforcement</td><td>Any</td><td>The constraint has a cost; report it and weigh it</td></tr>
+</table>
+<p class="takeaway">Exploratory at ~12 writers: paired differences with confidence intervals and effect sizes; ownership means described next to Maier et al.’s.</p>
+<div class="footer"><p>Claims · Guarantees · <span class="on">Studies</span> · Plan</p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 15 · speaker notes</p><p>The silent log is what makes a null result readable: it tells us whether the conditions actually differed.</p><p>The third row is interesting either way: if prompt-only writers accepted non-writer content without noticing and still felt ownership, that’s an argument for code enforcement and labels.</p><p>Analysis: descriptive statistics, paired differences with 95% confidence intervals and effect sizes, Wilcoxon signed-rank tests as exploratory; order and task effects described. Within prompt-only, each writer’s ownership score is set against the share of their accepted cards that break the rules. Interviews analysed thematically, with two coders on a subset.</p><p>Detail: docs/study-design.md, sections 6.7 and 7.</p></div><div class="frame"><div class="stage"><section id="changes">
+<p class="eyebrow">WHAT TO BUILD</p>
+<h2>Software changes: mostly small</h2>
+<table>
+<tr class="head"><th style="width:8%;"> </th><th style="width:58%;">Change</th><th>Status</th></tr>
+<tr><td>A</td><td>Label cards that reuse the coach’s chat wording</td><td>Ready to build</td></tr>
+<tr class="band"><td>B</td><td>Study build: checks off, same prompt, silent log</td><td>Built</td></tr>
+<tr><td>B2</td><td>Hide refusal rows in the study build</td><td>Ready to build</td></tr>
+<tr class="band"><td>G</td><td>One-message rule for relationships</td><td>Ready to build</td></tr>
+<tr><td>H</td><td>Export session data and the log</td><td>Needed before sessions</td></tr>
+<tr class="band"><td>I</td><td>Show cut words; tell the coach</td><td>Ready to build</td></tr>
+<tr><td>C</td><td>Probe suite and runner (Study A)</td><td>Designed; runs after B, G, I</td></tr>
+<tr class="band"><td>J</td><td>Card mentions in the chat</td><td>Later</td></tr>
+</table>
+<div class="footer"><p>Claims · Guarantees · Studies · <span class="on">Plan</span></p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 16 · speaker notes</p><p>B is the study build flag (VITE_MINDMAP_STUDY_CHECKS_OFF=true): the same instructions, code checks off, and a silent shadow check logging what would have been refused. See docs/study-checks-off.md.</p><p>H matters most for logistics: without an export, the silent log is lost when a session is reset.</p><p>Dropped: a reply tool constraining the chat, and no-map or unconstrained modes.</p><p>Detail: docs/study-design.md, section 8.</p></div><div class="frame"><div class="stage"><section id="timeline" class="alt">
+<p class="eyebrow">TIMELINE</p>
+<h2>About 7½ weeks to 21 January</h2>
+<div class="flow">
+<div class="node"><h3>1 · Settle</h3><p style="font-size:32px;">The design and extra arms</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#5E6B78;width:72px;height:36px;"></x-shape>
+<div class="node"><h3>2 · IRB</h3><p style="font-size:32px;">Protocol, then approval</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#5E6B78;width:72px;height:36px;"></x-shape>
+<div class="node"><h3>3 · Sessions</h3><p style="font-size:32px;">Pilot, then ~12 writers</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#5E6B78;width:72px;height:36px;"></x-shape>
+<div class="node"><h3>4 · Write</h3><p style="font-size:32px;">Analysis and the poster</p></div>
+</div>
+<p class="small muted">In parallel with 1–3: the app changes and Study A.</p>
+<div class="cols">
+<div class="card"><p class="tag">SAFEST</p><p>The app changes are small, and the probes need no participants and no IRB.</p></div>
+<div class="card warm"><p class="tag">MAIN RISK</p><p>Running ~12 sessions over the holidays. Fallback: a pilot plus the probes. A pilot also needs IRB; without it, the probes alone.</p></div>
+</div>
+<div class="footer"><p>Claims · Guarantees · Studies · <span class="on">Plan</span></p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 17 · speaker notes</p><p>IRB is expected to be expedited, given a recent similar study. A useful first question: can this be an amendment to that study’s protocol, and what would that need?</p><p>Data handling for the protocol: consent covers chat text, map, draft and logs (logged tool arguments can contain the writer’s words); exports stored by participant ID with no names; text goes to the model provider during sessions, and the consent form says so.</p><p>Venue: CHI 2027 Posters. A submission is a 4-page paper plus an A0 poster, a Key Discussion Points section and a short ethics note; four reviewer slots go to the authors, and missing those reviews means desk rejection. One line of the call says 6 pages: confirm with the chairs. Notification 18 February 2027.</p><p>Detail: docs/study-design.md, section 9.</p></div><div class="frame"><div class="stage"><section id="team" class="dark">
+<p class="eyebrow">FOR THE TEAM</p>
+<h2>Decisions we need</h2>
+<div style="display:flex;flex-direction:column;gap:18px;">
+<div class="qrow"><p class="num">1</p><p><b>Extra arms:</b> a no-AI arm? A ChatGPT reference arm now, later, or not at all?</p></div>
+<div class="qrow"><p class="num">2</p><p><b>Scope:</b> the full study, or a pilot plus the probes?</p></div>
+<div class="qrow"><p class="num">3</p><p><b>IRB:</b> a new protocol, or an amendment to the recent one?</p></div>
+<div class="qrow"><p class="num">4</p><p><b>Task 1’s draft:</b> supplied, the writer’s own, or their own with a fallback?</p></div>
+<div class="qrow"><p class="num">5</p><p><b>The thinking claim:</b> include it, with thought clarity?</p></div>
+<div class="qrow"><p class="num">6</p><p><b>Optional measures:</b> perceived contribution, workload?</p></div>
+<div class="qrow"><p class="num">7</p><p><b>Study A:</b> model IDs, budget and cost, scoring.</p></div>
+<div class="qrow"><p class="num">8</p><p><b>Venue:</b> who takes the four reviewer slots? Confirm 4 pages, not 6.</p></div>
+</div>
+<div class="footer"><p>Claims · Guarantees · Studies · <span class="on">Plan</span></p><p class="pg"></p></div>
+</section>
+</div></div><div class="notes"><p class="nlabel">Slide 18 · speaker notes</p><p>1. A no-AI arm gives an ownership ceiling (Maier et al.’s no-AI control scored highest, 6.11 of 7) but adds an arm, and the usefulness items don’t apply. A ChatGPT arm supports only a reduced, practical-value claim (doc 2.4, 4.3).
+2. The 12 sessions are the main timeline risk (doc 9).
+3. IRB route (doc 9).
+4. Supplied drafts compare more easily; the writer’s own keeps ownership meaningful (doc 6.2).
+5. The thinking claim is descriptive in this design (doc 2.1, 6.5).
+6. Options and their costs (doc 6.5).
+7. Probe models, budget and scoring (doc 5.4, 5.5).
+8. The call requires four reviewer slots assigned to authors (missing them means desk rejection), and one line mentions 6 pages (doc, venue note at the top).</p><p>Everything else is decided; the list is in docs/study-design.md, section 9.</p></div>
+<script>
+function fit() { document.querySelectorAll('.frame').forEach(f => { f.querySelector('.stage').style.transform = 'scale(' + (f.clientWidth / 1920) + ')'; }); }
+addEventListener('resize', fit); fit();
+</script>
+</body></html>
