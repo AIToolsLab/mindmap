@@ -49,8 +49,3 @@ Interpretation: these are the checked handler's decisions on the actual
 prompt-only trajectory, not a simulated alternate conversation with enforcement.
 Existing checks-off handler behavior (including provenance labels) is unchanged.
 No real-model compliance rate or user-study outcome is established by unit tests.
-
-Next owner: Nhyira / reviewer. Reasoning level: medium. Immediate next action:
-review the local diff and validation, then confirm publication if desired.
-Blocker/approval: card #1262 requires Nhyira's OK before push or PR; study deployment
-and participant data collection remain separate decisions.
