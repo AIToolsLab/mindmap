@@ -2,7 +2,12 @@
 
 This document sets out how we plan to evaluate Mindmap's ownership claims: what we claim, what the app guarantees, how we test it, and what is still for the team to decide. It is written for the team and for anyone joining the project.
 
-**Target venue:** CHI 2027 Posters. Deadline Thursday 21 January 2027; up to 4 pages excluding references, single-column ACM template; notification 18 February 2027. The poster carries the claims, design and evidence. This document carries the full reasoning.
+**Target venue:** CHI 2027 Posters (Pittsburgh, 10–14 May 2027). Deadline Thursday 21 January 2027 (AoE); notification 18 February 2027. Posters are non-archival.
+- **A submission is a 4-page paper** (excluding references; single-column ACM template) **plus an A0 poster file**, with a "Key Discussion Points" section and a short note on the ethics review. Submissions are anonymous.
+- **Four reviewer slots** must be assigned to the submission's authors; missing those reviews means desk rejection.
+- One line of the call mentions a "6-page limit", which conflicts with the 4 pages stated elsewhere. To confirm with the Posters chairs.
+
+The paper carries the claims, design and evidence. This document carries the full reasoning.
 
 **How to read it.** Each section gives the reasoning, then the decision. Items marked **For the team** are open and listed again in section 9.
 
@@ -68,13 +73,13 @@ Both are claims of the paper. Neither is reduced to a means for the other.
 
 **What this predicts.** If ownership follows control, the conditions should differ in perceived ownership *to the extent the writer's control actually differed*: by how much non-writer content reached the map. The study's silent log measures exactly that (section 6.4). Within the prompt-only condition, writers whose maps took in more non-writer content should report lower ownership. If they don't, perception isn't tracking control, which is itself a finding.
 
-**Supporting evidence.** Qin et al. (2025) found, with 60 participants, that using LLMs from the start of ideation lowered writers' creative self-efficacy and self-credit, "mediated by changes in autonomy and ownership". In Maier et al. (2026), the chatbot mode closest to Mindmap's coach (asking questions rather than proposing ideas) scored highest on perceived ownership among the AI conditions.
+**Supporting evidence.** Qin et al. (2025) found, with 60 participants, that using LLMs from the start of ideation lowered writers' creative self-efficacy and self-credit, "mediated by changes in autonomy and ownership". Their manipulation was *when* the AI became available, not what it could do, so this is consistent with control leading to ownership rather than a test of it. In Maier et al. (2026), the chatbot mode closest to Mindmap's coach (asking questions rather than proposing ideas) scored highest on perceived ownership among the AI conditions.
 
 ### 2.3 Why the map is essential
 
 **The map is the enforcement surface.** In free chat, the AI's output *is* the conversation, and checking "did the AI originate this idea?" would mean judging meaning (word lists or a judge model). The map changes that: AI contributions become discrete proposals that code can check against the writer's own words. Without a map, there is nothing for enforcement to act on.
 
-**Research support: representational guidance.** A shared representation's notation constrains what can be expressed in it and makes some things salient, so they become topics of discussion (Suthers, 2001; studied empirically in Suthers & Hundhausen, 2003). Mindmap uses this deliberately: the map is the only place the AI can contribute to the work, and what it may put there is constrained in code.
+**Research support: representational guidance.** A shared representation's notation constrains what can be expressed in it and makes some things salient, so they become topics of discussion (Suthers, 2001; an experimental follow-up is Suthers & Hundhausen, 2003). Mindmap uses this deliberately: the map is the only place the AI can contribute to the work, and what it may put there is constrained in code.
 
 **So the map's role is argued, not tested with an extra arm.** A no-map arm would remove the map *and* the enforcement together (there's nothing to enforce on), so its result couldn't be credited to either.
 
@@ -108,9 +113,9 @@ Both are claims of the paper. Neither is reduced to a means for the other.
 - **The writer guarantees meaning:** by accepting or rejecting the proposal.
 
 **Why this isn't circular ("the writer clicked accept, so it's fine"):**
-- Acceptance alone can't guarantee origin: people accept AI suggestions without noticing their influence (Jakesch et al., 2023) and present AI-written text as their own (Draxler et al., the "AI ghostwriter effect"). So origin has to be checked by code.
+- Acceptance alone can't guarantee origin: people accept AI suggestions without noticing their influence (Jakesch et al., 2023) and present AI-written text as their own (the "AI ghostwriter effect"; Draxler et al., 2024). So origin has to be checked by code.
 - Code alone can't judge meaning, so the writer has to accept.
-- Acceptance counts as a meaning check only when origin is already guaranteed by code, **and** the writer can see what they need to judge at the moment of deciding ("point-of-decision provenance"; Zhang, Bu & Dhillon, 2026).
+- Acceptance counts as a meaning check only when origin is already guaranteed by code, **and** the writer can see what they need to judge at the moment of deciding ("point-of-decision provenance", a design pattern named by Zhang, Bu & Dhillon, 2026).
 
 **Decision: the single-message rule (change G).**
 - The relationship's wording must come from **one** writer message, with both cards' text quoted verbatim in that message, in order (for example "Transit depends on Housing" → Transit → depends on → Housing).
@@ -386,14 +391,14 @@ Given after each task (about 5 minutes). Item wording from Maier et al.'s releas
 4. I am accountable for all aspects of the ideas on my map.
 5. I am responsible for at least part of the ideas on my map.
 
-Item 5 is a low bar, so scores near the ceiling are expected. Wording is kept close so our means can be described next to Maier et al.'s.
+The items have been adapted twice: Qin et al.'s originals asked about "the text" (item 1 said "author"), and Maier et al. changed them to "the idea". Item 5 is a low bar, so scores near the ceiling are expected. Wording is kept close so our means can be described next to Maier et al.'s.
 
 *Perceived usefulness.* Performance Expectancy, from UTAUT2 (Venkatesh, Thong & Xu, 2012) as adapted by Maier et al.; their UTAUT-based scales had α between .92 and .97. 1–7:
 1. I find the coach useful for working out my ideas.
 2. Using the coach helps me arrive at my ideas more quickly.
 3. Using the coach increases my productivity when I am working out my ideas.
 
-The logs give the behavioral side: the ratings say whether writers *felt* the coach was useful; acceptance and card sources say whether its help *reached the work*. If enforcement makes the coach less useful, that should show as fewer proposals reaching the writer, or fewer accepted. High ratings with few accepted proposals mean the conversation was valued more than the proposals; the reverse means the help was used but not felt.
+Usefulness is a real risk for a non-directive coach: Writor, a tutor built on writing-center pedagogy, was rated only "somewhat helpful" (3.00 of 5; Liu et al., 2026). The logs give the behavioral side: the ratings say whether writers *felt* the coach was useful; acceptance and card sources say whether its help *reached the work*. If enforcement makes the coach less useful, that should show as fewer proposals reaching the writer, or fewer accepted. High ratings with few accepted proposals mean the conversation was valued more than the proposals; the reverse means the help was used but not felt.
 
 *Label check* (one item, proposed wording). "I noticed labels showing where content on my map came from." 1–7. Transparency needs its own evidence: a label nobody notices mitigates nothing.
 
@@ -402,13 +407,12 @@ The logs give the behavioral side: the ratings say whether writers *felt* the co
 | Measure | What it asks | Why | Cost |
 |---|---|---|---|
 | **Perceived contribution** | "Who did more of the creative thinking required to develop the idea?" 0–100 slider, 0 = Human did most of the thinking, 100 = AI did most of the thinking (Maier et al.'s validation study) | The writer's own estimate of their share, which can be set directly against the logs' actual share: a perceived-vs-actual comparison in one item | 1 item |
-| **Thought clarity** | Orality's 7-point rating of the clarity of one's thinking, before and after each task | The thinking claim (2.1). Descriptive in this design: both conditions have the questions and the map. Logs add structure counts (cards, nesting levels, links, as in Sensecape), though more structure doesn't mean clearer thinking | 2 items per task |
+| **Thought clarity** | Orality's 7-point rating of the clarity of one's thinking, before and after each task (exact wording is in Orality's supplementary materials, still to obtain) | The thinking claim (2.1). Descriptive in this design: both conditions have the questions and the map. Logs add structure counts (cards, nesting levels, links, as in Sensecape), though more structure doesn't mean clearer thinking | 2 items per task |
 | **Workload** | Two NASA-TLX items, 0–100: "How mentally demanding was the task?" and "How hard did you have to work to accomplish your level of performance?" | A constrained coach may cost effort: in Maier et al., the question mode raised workload | 2 items |
-| **Perceived Technology Agency** | 1–5: "The chatbot goes its own way." "The chatbot does things by itself." "The chatbot takes initiative." "The user of this chatbot does not have to bother about this chatbot a lot." "The chatbot works independently." | How much the coach seemed to act on its own: the opposite of the writer directing. Weakest footing: no source or reliability is reported for it, and item 4 reads oddly here | 5 items |
 
 ### 6.6 The interview
 
-Semi-structured, about 15 minutes, with both maps open so the writer can point at cards. These are the starting questions, in roughly this order, with follow-ups where an answer is interesting. Recorded, transcribed and analysed thematically, with two coders on a subset.
+Semi-structured, about 15 minutes, with both maps open so the writer can point at cards. The ownership and control questions follow published interview guides on ownership in AI co-writing and creative work (Carrera, Thomas-Mitchell & Wigdor, 2026; Polimetla, Gero & Glassman, 2026). We found no published guide that asks whether writers noticed provenance labels; that question is new. These are the starting questions, in roughly this order, with follow-ups where an answer is interesting. Recorded, transcribed and analysed thematically, with two coders on a subset.
 
 | Topic | Starting question | Why |
 |---|---|---|
@@ -464,9 +468,9 @@ Dropped: a "reply" tool constraining the chat (3.4); no-map and unconstrained mo
 
 ## 9. Timeline and decisions for the team
 
-**Timeline.** About 7½ weeks to January 21, across the holidays. They have to cover: settling the design, IRB, building A, B2, G, H and I, the probe runs, ~12 sessions, and analysis and writing.
+**Timeline.** About 7½ weeks to January 21, across the holidays. They have to cover: settling the design, IRB, building A, B2, G, H and I, the probe runs, ~12 sessions, analysis, and writing both the paper and the A0 poster.
 - The app changes are small, and the probes need no participants or IRB, so they're the part most certain to finish.
-- The 12 sessions are the main risk. If they can't finish in time, a possible poster scope is a pilot (a few writers) plus the probes.
+- The 12 sessions are the main risk. If they can't finish in time, a possible poster scope is a pilot (a few writers) plus the probes. A pilot with writers also needs IRB approval; if that isn't in place by the deadline, the submission would rest on the probes alone, and its ethics note would say so.
 
 **Order of dependencies:**
 1. The comparison (decided: enforced vs prompt-only; open: extra arms).
@@ -484,8 +488,10 @@ The app changes and Study A run alongside steps 1–3.
 3. **The IRB route:** a new protocol or an amendment?
 4. **Task 1's draft:** supplied, the writer's own, or own with a fallback (6.2)?
 5. **The thinking claim:** include it, with thought clarity and structure counts (2.1, 6.5)?
-6. **Optional measures:** perceived contribution, workload, Perceived Technology Agency (6.5)?
+6. **Optional measures:** perceived contribution, workload (6.5)?
 7. **Study A:** exact model IDs and settings, the run budget and its cost, and the scoring (5.4, 5.5).
+8. **Reviewer slots:** which four authors take the submission's review assignments?
+9. **Page limit:** confirm 4 pages (not 6) with the Posters chairs.
 
 **Decided:**
 - Two co-equal claims, structural and perceived, linked through control (2).
@@ -501,20 +507,25 @@ The app changes and Study A run alongside steps 1–3.
 
 ## 10. References
 
-- Abasi, A. R., Akbari, N., & Graves, B. (2006). Discourse appropriation, construction of identities, and the complex issue of plagiarism: ESL students writing in graduate school. *Journal of Second Language Writing*, 15(2), 102–117.
-- Clark, H. H., & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on Socially Shared Cognition*. APA.
-- Dhillon, P. S., et al. (2024). Shaping Human-AI Collaboration: Varied Scaffolding Levels in Co-writing with Language Models. CHI '24.
-- Draxler, F., et al. The AI Ghostwriter Effect: When Users Do Not Perceive Ownership of AI-Generated Text but Self-Declare as Authors. *ACM TOCHI*.
-- Ginsburg, J. C. (2003). The Concept of Authorship in Comparative Copyright Law. *DePaul Law Review*, 52.
-- Jakesch, M., et al. (2023). Co-Writing with Opinionated Language Models Affects Users' Views. CHI '23.
-- Liu et al. (2026). Writor.
-- Maier, Schneider & Feuerriegel (2026). CHI '26. arXiv 2510.23324. Materials: https://github.com/SM2982/replication-creativity-CHI2026
-- Mu, N., et al. (2023). Can LLMs Follow Simple Rules? arXiv 2311.04235.
-- Pierce, J. L., Kostova, T., & Dirks, K. T. (2001). Toward a Theory of Psychological Ownership in Organizations. *Academy of Management Review*, 26(2), 298–310.
-- Qin, P., Yang, C.-L., Li, J., Wen, J., & Lee, Y.-C. (2025). Timing Matters: How Using LLMs at Different Timings Influences Writers' Perceptions and Ideation Outcomes in AI-Assisted Ideation. CHI '25. doi 10.1145/3706598.3713146.
-- Suthers, D. D. (2001). Towards a Systematic Study of Representational Guidance for Collaborative Learning Discourse. *Journal of Universal Computer Science*, 7(3).
-- Suthers, D. D., & Hundhausen, C. D. (2003). An Empirical Study of the Effects of Representational Guidance on Collaborative Learning. *Journal of the Learning Sciences*, 12(2), 183–219.
-- Venkatesh, V., Thong, J. Y. L., & Xu, X. (2012). Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology. *MIS Quarterly*, 36(1), 157–178.
-- Zhang, Bu & Dhillon (2026). Who Owns the Text?
-- Study templates: Orality (CHI '26, arXiv 2603.02544); Rambler (CHI '24, arXiv 2401.10838); Sensecape (UIST '23, arXiv 2305.11483).
+- Ali R. Abasi, Nahal Akbari, and Barbara Graves. 2006. Discourse appropriation, construction of identities, and the complex issue of plagiarism: ESL students writing in graduate school. *Journal of Second Language Writing* 15, 2, 102–117. https://doi.org/10.1016/j.jslw.2006.05.001
+- Dashiel Carrera, Jeb Thomas-Mitchell, and Daniel Wigdor. 2026. Where Do I 'Add the Egg?': Exploring Agency and Ownership in AI Creative Co-Writing Systems. In *CHI '26*. https://doi.org/10.1145/3772318.3791952
+- Herbert H. Clark and Susan E. Brennan. 1991. Grounding in communication. In *Perspectives on Socially Shared Cognition*, 127–149. APA. https://doi.org/10.1037/10096-006
+- Paramveer S. Dhillon, Somayeh Molaei, Jiaqi Li, Maximilian Golub, Shaochun Zheng, and Lionel P. Robert. 2024. Shaping Human-AI Collaboration: Varied Scaffolding Levels in Co-writing with Language Models. In *CHI '24*. https://doi.org/10.1145/3613904.3642134
+- Fiona Draxler, Anna Werner, Florian Lehmann, Matthias Hoppe, Albrecht Schmidt, Daniel Buschek, and Robin Welsch. 2024. The AI Ghostwriter Effect: When Users do not Perceive Ownership of AI-Generated Text but Self-Declare as Authors. *ACM Transactions on Computer-Human Interaction* 31, 2, 1–40. https://doi.org/10.1145/3637875
+- Jane C. Ginsburg. 2003. The Concept of Authorship in Comparative Copyright Law. *DePaul Law Review* 52, 4, 1063.
+- Maurice Jakesch, Advait Bhat, Daniel Buschek, Lior Zalmanson, and Mor Naaman. 2023. Co-Writing with Opinionated Language Models Affects Users' Views. In *CHI '23*. https://doi.org/10.1145/3544548.3581196
+- Wengxi Li, Jingze Tian, and Can Liu. 2026. Orality: A Semantic Canvas for Externalizing and Clarifying Thoughts with Speech. In *CHI '26*. https://doi.org/10.1145/3772318.3791713
+- Susan Lin, Jeremy Warner, J.D. Zamfirescu-Pereira, et al. 2024. Rambler: Supporting Writing With Speech via LLM-Assisted Gist Manipulation. In *CHI '24*. https://doi.org/10.1145/3613904.3642217
+- Yijun Liu, John Gallagher, Sarah Sterman, and Tal August. 2026. From Crafting Text to Crafting Thought: Grounding AI Writing Support to Writing Center Pedagogy. In *CHI '26*. https://doi.org/10.1145/3772318.3790292
+- Sebastian Maier, Manuel Schneider, and Stefan Feuerriegel. 2026. Partnering with Generative AI: Experimental Evaluation of Human-Led and Model-Led Interaction in Human-AI Co-Creation. In *CHI '26*. https://doi.org/10.1145/3772318.3791185. Materials: https://github.com/SM2982/replication-creativity-CHI2026
+- Norman Mu, Sarah Chen, Zifan Wang, Sizhe Chen, David Karamardian, Lulwa Aljeraisy, Basel Alomair, Dan Hendrycks, and David Wagner. 2024. Can LLMs Follow Simple Rules? arXiv:2311.04235.
+- Jon L. Pierce, Tatiana Kostova, and Kurt T. Dirks. 2001. Toward a Theory of Psychological Ownership in Organizations. *Academy of Management Review* 26, 2, 298–310. https://doi.org/10.5465/amr.2001.4378028
+- Tejaswi Polimetla, Katy Ilonka Gero, and Elena L. Glassman. 2026. A Paradigm for Creative Ownership. In *CHI '26*. https://doi.org/10.1145/3772318.3791316
+- Peinuan Qin, Chi-Lan Yang, Jingshu Li, Jing Wen, and Yi-Chieh Lee. 2025. Timing Matters: How Using LLMs at Different Timings Influences Writers' Perceptions and Ideation Outcomes in AI-Assisted Ideation. In *CHI '25*. https://doi.org/10.1145/3706598.3713146
+- Sangho Suh, Bryan Min, Srishti Palani, and Haijun Xia. 2023. Sensecape: Enabling Multilevel Exploration and Sensemaking with Large Language Models. In *UIST '23*. https://doi.org/10.1145/3586183.3606756
+- Daniel D. Suthers. 2001. Towards a Systematic Study of Representational Guidance for Collaborative Learning Discourse. *Journal of Universal Computer Science* 7, 3, 254–277. https://doi.org/10.3217/jucs-007-03-0254
+- Daniel D. Suthers and Christopher D. Hundhausen. 2003. An Experimental Study of the Effects of Representational Guidance on Collaborative Learning Processes. *Journal of the Learning Sciences* 12, 2, 183–218. https://doi.org/10.1207/s15327809jls1202_2
+- Viswanath Venkatesh, James Y. L. Thong, and Xin Xu. 2012. Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology. *MIS Quarterly* 36, 1, 157–178. https://doi.org/10.2307/41410412
+- Bohan Zhang, Chengke Bu, and Paramveer Dhillon. 2026. Who Owns the Text? Design Patterns for Preserving Authorship in AI-Assisted Writing. arXiv:2601.10236.
+- Methods: Sandra G. Hart and Lowell E. Staveland. 1988. Development of NASA-TLX (Task Load Index). In *Human Mental Workload*, 139–183. https://doi.org/10.1016/S0166-4115(08)62386-9. Virginia Braun and Victoria Clarke. 2006. Using thematic analysis in psychology. *Qualitative Research in Psychology* 3, 2, 77–101. https://doi.org/10.1191/1478088706qp063oa
 - Prior systems: Wordcraft (IUI '22), VISAR (UIST '23), TreeWriter (2026).
