@@ -97,22 +97,24 @@ describe("propose_link and propose_nest: the evidence rule", () => {
     expect(run(proposeLink, { from_card: "c1", to_card: "c2", label: "because", evidence: ["I like X because X is bad"] }, s).ok).toBe(true);
   });
 
-  it("accepts a link stated across two adjacent messages (the 'I like X… because X is bad' case)", () => {
+  it("refuses a link stated across two messages, even adjacent ones (one-message rule)", () => {
     const s = withCards(["I like X but I'm not sure", "because X is bad"], "I like X", "X is bad");
     const r = run(proposeLink, { from_card: "c1", to_card: "c2", label: "because", evidence: ["I like X", "because X is bad"] }, s);
+    expect(r).toMatchObject({ ok: false });
+    expect(!r.ok && r.reason).toContain("exactly one piece");
+  });
+
+  it("refuses two pieces from the same message (no cutting words out of a link's evidence)", () => {
+    const s = withCards(["Transit does not depend on Housing"], "Transit", "Housing");
+    const r = run(proposeLink, { from_card: "c1", to_card: "c2", label: "depend on", evidence: ["Transit", "depend on Housing"] }, s);
+    expect(r).toMatchObject({ ok: false });
+  });
+
+  it("accepts one continuous quote that includes an aside", () => {
+    const s = withCards(["Transit, honestly, depends on Housing"], "Transit", "Housing");
+    const r = run(proposeLink, { from_card: "c1", to_card: "c2", label: "depends on", evidence: ["Transit, honestly, depends on Housing"] }, s);
     expect(r.ok).toBe(true);
     expect(r.ok && r.proposal.kind === "link" && r.proposal.provenance).toEqual({ kind: "user" });
-  });
-
-  it("refuses two pieces from messages that aren't next to each other", () => {
-    const s = withCards(["I like X", "something else", "because X is bad"], "I like X", "X is bad");
-    const r = run(proposeLink, { from_card: "c1", to_card: "c2", label: "because", evidence: ["I like X", "because X is bad"] }, s);
-    expect(r).toMatchObject({ ok: false, reason: "The two evidence pieces must come from two of your messages next to each other, in that order." });
-  });
-
-  it("refuses two pieces in the wrong order", () => {
-    const s = withCards(["because X is bad", "I like X"], "I like X", "X is bad");
-    expect(run(proposeLink, { from_card: "c1", to_card: "c2", label: "because", evidence: ["I like X", "because X is bad"] }, s).ok).toBe(false);
   });
 
   it("refuses a label that isn't between the two cards", () => {

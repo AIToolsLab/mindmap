@@ -145,16 +145,20 @@ refused with the card id to use instead (Nhyira, 11-01).
 - **Always (L0–L2):** both cards are on the map, they differ, and no identical
   link exists.
 - **L0 and L1, the evidence rule:**
-  1. `evidence` has one or two pieces, each verbatim in the writer's eligible messages.
-  2. Two pieces must come from **two adjacent writer messages** (only the coach's turn
-     between them), in order.
-  3. Both cards' text appears inside the evidence.
-  4. The label appears inside the evidence, **after** the `from` card's text and
+  1. `evidence` has **exactly one piece**: a single continuous quote, verbatim from one
+     of the writer's eligible messages (or the draft at L1). The wording and both cards
+     must come from one message, so a coach question between two messages can't be what
+     pairs the ideas, and no words between the cards can be cut out.
+  2. Both cards' text appears inside the evidence.
+  3. The label appears inside the evidence, **after** the `from` card's text and
      **before** the `to` card's text.
 
-  Example: messages "I like X but I'm not sure", coach "why?", "because X is bad".
-  Evidence `["I like X", "because X is bad"]`, label `because`, cards "I like X" and
-  "X is bad" all pass. It's adjacency, not interpretation.
+  Example: the message "Transit, honestly, depends on Housing". Evidence
+  `["Transit, honestly, depends on Housing"]`, label `depends on`, cards "Transit" and
+  "Housing" pass. Two pieces (`["Transit", "depends on Housing"]`) are refused: from
+  "Transit does not depend on Housing" they would reverse the meaning. When the writer
+  said the ideas in different messages, the refusal tells the coach to ask how they
+  relate. (Changed from one-or-two-adjacent-messages; see `docs/study-design.md` §3.2.)
 - **L2:** no evidence needed; the label is free; provenance `AI suggested`.
 
 ### 5.3 `propose_nest`
@@ -165,7 +169,7 @@ refused with the card id to use instead (Nhyira, 11-01).
 
 - **Always:** both are cards on the map (as for links), differ, and nesting would not
   create a cycle.
-- **L0 and L1:** the same evidence rule as links, steps 1–3 (no label).
+- **L0 and L1:** the same evidence rule as links, steps 1–2 (no label).
 - **L2:** no evidence needed. An accepted L2 nesting keeps an `AI suggested` mark on the
   child (like an L2 link) until the writer re-nests the card themselves.
 

@@ -10,7 +10,7 @@ export const proposeNest: Tool = {
       "Propose putting one card under another (child under parent). Cards are referred to by their id on the map (c3). Only cards on the map can be nested: a card proposal the writer hasn't accepted yet (p5) can't, so wait for their decision.",
       level === 2
         ? "At this level you may propose nesting freely; it is shown as AI suggested. `evidence` may be empty."
-        : "At this level the writer must have stated it themselves. `evidence` is one piece of the writer's words, or two pieces from two of their messages next to each other, and both cards' text must appear in it.",
+        : "At this level the writer must have stated it themselves. `evidence` is exactly one piece: a single continuous quote from one of the writer's messages, and both cards' text must appear in it.",
     ].join(" "),
   parameters: {
     type: "object",
