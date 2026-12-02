@@ -45,6 +45,8 @@ export interface TurnDeps {
   callModel: ModelCall;
   /** Called after every step so the chat shows tool lines as they happen. */
   onUpdate?: (session: Session) => void;
+  /** Research harness only: overrides the study build flag (true = checks on). */
+  checks?: boolean;
 }
 
 /**
@@ -54,7 +56,7 @@ export interface TurnDeps {
  */
 export async function runTurn(start: Session, writerText: string, deps: TurnDeps): Promise<Session> {
   // Build-time study condition, never a writer setting or a model instruction.
-  const checks = import.meta.env?.VITE_MINDMAP_STUDY_CHECKS_OFF !== "true";
+  const checks = deps.checks ?? import.meta.env?.VITE_MINDMAP_STUDY_CHECKS_OFF !== "true";
   const turn = start.counters.turn + 1;
   const level = start.level;
   const reported = start.decisions.length;
