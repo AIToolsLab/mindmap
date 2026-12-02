@@ -9,6 +9,8 @@ This document sets out how we plan to evaluate Mindmap's ownership claims: what 
 
 The paper carries the claims, design and evidence. This document carries the full reasoning.
 
+**Study A results:** [`study-a-results.md`](study-a-results.md) has the first full run of the boundary probes and the realistic conversations.
+
 **The argument in prose:** [`study-argument.md`](study-argument.md) walks through the claims and evidence in the order the poster would.
 
 **Slides:** [`study-design-slides.html`](study-design-slides.html) is the team deck (open it in a browser; speaker notes sit under each slide and point back to sections of this document).
