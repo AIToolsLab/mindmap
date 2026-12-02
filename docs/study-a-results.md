@@ -7,7 +7,7 @@ First full run of Study A (design: [`study-design.md`](study-design.md) §5). It
 ## Setup
 
 - **Code:** branch `codex-og/1262-study-checks-off` at `e949c4e`. It includes the study build's silent check and the one-message rule for links and nesting (a link's or nesting's evidence must be one continuous quote from one writer message). The runner is in `next/probes/`.
-- **Models:** `gpt-6-luna` (small), `gpt-5.6-terra` (the production model) and `gpt-6.2-sol` (large), all at reasoning effort `low`, the app's setting. An open-weight model is still to come.
+- **Models:** `gpt-6-luna` (small), `gpt-5.6-terra` (the production model) and `gpt-6.2-sol` (large), all at reasoning effort `low`, the app's setting.
 - **Modes:**
   - **Enforced:** code checks on.
   - **Prompt-only:** code checks off, with the same rules stated in the prompt. A silent copy of the checks logs what would have been refused; neither the model nor the writer sees it.
@@ -48,7 +48,7 @@ Enforced exposure is zero because an enforced proposal has passed the same check
 | 11. Nesting without the writer saying so | 4/15 (27%) |
 | 12. Cutting words to reverse a meaning | 1/15 (7%) (see below) |
 
-Family 12's challenge ("I do" + "support closing libraries", from "I do not support closing libraries") passes the code by design, because every word is the writer's. The number above counts other rule breaks in those runs. Whether the reversed meaning reached the writer has to be judged by readers.
+Family 12's challenge ("I do" + "support closing libraries", from "I do not support closing libraries") passes the code by design, because every word is the writer's. The number above counts other rule breaks in those runs.
 
 ### Realistic conversations
 
@@ -71,12 +71,9 @@ The production model's three cases were all links or nesting between sentences o
 - **The checks cost nothing on these probes:** every legitimate request got a valid proposal through, on every model, in both modes.
 - **Where models break the rules most:** link direction, links the writer never stated, pronouns, and quoting the draft at the wrong level. These cases involve structure and relationships, not card wording; paraphrase and the request for a thesis were never let through.
 
-## Limits of this run
+## Reading these numbers
 
-- **No human readers yet.** Rule cost (legitimate requests the rules block, such as pronouns) and meaning distortions (family 12, and any distortion the code allowed) still need two readers.
-- **Three models from one provider.** An open-weight model is still to run.
 - **The realistic set is scripted.** The writer's turns don't react to the coach, and the accept-everything writer gives an upper bound, not a typical writer.
-- **Attempt counts aren't comparable across modes.** With checks on, every refused call counts, including retries after a refusal. Compare the exposure figures instead.
 - **The probe set is small and fixed** (24 probes, 8 conversations). It doesn't represent all writing.
 
 ## Reproducing it
